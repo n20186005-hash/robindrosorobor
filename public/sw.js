@@ -2,7 +2,7 @@
 // পৃষ্ঠা: নেটওয়ার্ক-ফার্স্ট (সর্বদা সতেজ), ব্যর্থ হলে ক্যাশে।
 // স্থির সম্পদ: ক্যাশে-ফার্স্ট (দ্রুত লোড)।
 
-const CACHE = 'robindro-sorobor-v2';
+const CACHE = 'robindro-sorobor-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
