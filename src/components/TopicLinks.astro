@@ -16,6 +16,7 @@ const groups = GROUP_ORDER.map((group) => ({
     <p class="section-lead">
       প্রতিটি বিষয় স্বাধীনভাবে যাচাই করা, নিরপেক্ষ তথ্যের ওপর ভিত্তি করে তৈরি—কোনো নির্দিষ্ট ব্যবসা বা পরিবহন অপারেটরকে সুপারিশ না করে।
     </p>
+    <p><a class="map-entry" href="/dhaka-travel-map/">ঢাকায় ঘোরার মানচিত্র দেখুন · পাঁচটি ভ্রমণপথ →</a></p>
 
     {
       groups.map((g) => (
@@ -35,3 +36,8 @@ const groups = GROUP_ORDER.map((group) => ({
     }
   </div>
 </section>
+
+<style>
+  .map-entry { display:inline-block; padding:.7rem 0; color:var(--deep); text-decoration:underline; text-underline-offset:4px; font-weight:700 }
+  .map-entry:focus-visible { outline:3px solid var(--brick); outline-offset:3px }
+</style>
