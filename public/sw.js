@@ -32,6 +32,40 @@ self.addEventListener('fetch', (event) => {
 
   // পৃষ্ঠা নেভিগেশন: network-first, পড়ে গেলে ক্যাশে/অফলাইন ফলব্যাক
   if (request.mode === 'navigate') {
+    const mapPaths = ['/dhaka-travel-map/', '/dhaka-travel-map', '/dhaka-travel-map.html', '/dhaka-travel-map/index.html'];
+    if (mapPaths.includes(url.pathname)) {
+      // মানচিত্রের বদলে পুরোনো ত্রুটি পৃষ্ঠা বা প্রথম পাতা দেখাবেন না।
+      const isMap = (response) => {
+        if (response?.status !== 200) return false;
+        if (!response.url) return true;
+        const target = new URL(response.url);
+        return target.origin === url.origin && mapPaths.includes(target.pathname);
+      };
+      event.respondWith((async () => {
+        const fresh = await fetch(request).catch(() => null);
+        if (isMap(fresh)) {
+          try {
+            await (await caches.open(CACHE)).put(request, fresh.clone());
+          } catch { /* ক্যাশে লেখা না গেলেও নতুন পৃষ্ঠা দেখান। */ }
+          return fresh;
+        }
+        try {
+          const saved = await (await caches.open(CACHE)).match(request);
+          if (isMap(saved)) return saved;
+        } catch { /* ক্যাশে না পাওয়া গেলে নিচের বার্তা দেখান। */ }
+        return new Response('ঢাকার ভ্রমণ মানচিত্র এখন পাওয়া যাচ্ছে না। সংযোগ ফিরে এলে আবার চেষ্টা করুন।', {
+          status: 503,
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Content-Language': 'bn',
+            'Cache-Control': 'no-store',
+            'X-Robots-Tag': 'noindex',
+          },
+        });
+      })());
+      return;
+    }
+
     event.respondWith(
       fetch(request)
         .then((response) => {
